@@ -1,6 +1,6 @@
 const SUPABASE_CONFIG = {
   url: "https://uanrbgievqzuaeckcbho.supabase.co",
-  anonKey: "YOUR_ACTUAL_PUBLISHABLE_KEY",
+  anonKey: "sb_publishable_ehTF4oVgGJ57UKv9PVeF0A_jnDD5RBo",
 
   isConfigured() {
     return Boolean(this.url && this.anonKey);
