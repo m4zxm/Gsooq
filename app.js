@@ -1,14 +1,18 @@
-(() => {
-  "use strict";
+const SUPABASE_CONFIG = {
+  url: "https://uanrbgievqzuaeckcbho.supabase.co",
+  anonKey: "YOUR_ACTUAL_PUBLISHABLE_KEY",
 
-  // Configure when connecting Supabase backend (keep service_role keys strictly server-side)
-  const SUPABASE_CONFIG = {
-    url: "",
-    anonKey: "",
-    isConfigured() {
-      return Boolean(this.url && this.anonKey);
-    },
-  };
+  isConfigured() {
+    return Boolean(this.url && this.anonKey);
+  },
+};
+  const supabaseClient =
+    window.supabase?.createClient
+      ? window.supabase.createClient(
+          SUPABASE_CONFIG.url,
+          SUPABASE_CONFIG.anonKey
+        )
+      : null;
 
   const CATEGORIES = [
     "Action",
