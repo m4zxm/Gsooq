@@ -1,2 +1,2 @@
 # Gsooq
-Official GsooqGames
+Official Gsooq Games
