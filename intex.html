@@ -6,15 +6,13 @@
   <title>GSOOQ — PLAY. COMPETE. CONNECT.</title>
   <meta
     name="description"
-    content="Discover and play free browser games. No downloads. Just play. GSOOQ — PLAY. COMPETE. CONNECT."
+    content="Free browser games. No downloads. Just play. Discover games, compete on verified leaderboards, and connect with the GSOOQ community."
   />
   <meta property="og:title" content="GSOOQ — PLAY WITHOUT LIMITS." />
-  <meta
-    property="og:description"
-    content="Free browser games. No downloads. Just play on GSOOQ."
-  />
+  <meta property="og:description" content="Free browser games. No downloads. Just play." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gsooq.com/" />
+  <link rel="canonical" href="https://gsooq.com/" />
   <link rel="icon" type="image/png" href="assets/gsooq-logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -24,11 +22,7 @@
     <div class="glass-panel loading-card">
       <div class="brand-lockup brand-lockup--lg">
         <span class="brand-emblem-frame">
-          <img
-            src="assets/gsooq-logo.png"
-            alt="GSOOQ official emblem"
-            class="brand-emblem"
-          />
+          <img src="assets/gsooq-logo.png" alt="GSOOQ official emblem" class="brand-emblem" />
         </span>
         <span class="brand-wordmark">GSOOQ</span>
       </div>
@@ -42,56 +36,53 @@
   <!-- Header & Navigation -->
   <header class="site-header glass-nav">
     <div class="container header-inner">
-      <a href="#home" class="brand-lockup" data-nav="home" aria-label="GSOOQ Home">
+      <a href="#home" class="brand-lockup" data-route="home" aria-label="GSOOQ Home">
         <span class="brand-emblem-frame">
-          <img
-            src="assets/gsooq-logo.png"
-            alt="GSOOQ logo"
-            class="brand-emblem"
-          />
+          <img src="assets/gsooq-logo.png" alt="GSOOQ logo" class="brand-emblem" />
         </span>
         <span class="brand-wordmark">GSOOQ</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <button type="button" class="nav-link is-active" data-nav="home">Home</button>
-        <button type="button" class="nav-link" data-nav="games">Games</button>
-        <button type="button" class="nav-link" data-nav="categories">Categories</button>
-        <button type="button" class="nav-link" data-nav="multiplayer">Multiplayer</button>
-        <button type="button" class="nav-link" data-nav="leaderboard">Leaderboard</button>
-        <button type="button" class="nav-link" data-nav="community">Community</button>
+        <button type="button" class="nav-link is-active" data-route="home">Home</button>
+        <button type="button" class="nav-link" data-route="games">Games</button>
+        <button type="button" class="nav-link" data-route="categories">Categories</button>
+        <button type="button" class="nav-link" data-route="multiplayer">Multiplayer</button>
+        <button type="button" class="nav-link" data-route="leaderboard">Leaderboard</button>
+        <button type="button" class="nav-link" data-route="community">Community</button>
       </nav>
 
       <div class="header-actions">
-        <label class="search-box desktop-search" for="desktop-search-input">
-          <span class="sr-only">Search games</span>
-          <input
-            id="desktop-search-input"
-            type="search"
-            class="search-input"
-            placeholder="Search games or categories..."
-            autocomplete="off"
-          />
-          <button
-            type="button"
-            id="clear-search-btn"
-            class="icon-btn"
-            aria-label="Clear search"
-            hidden
-          >
-            &times;
-          </button>
-        </label>
+        <div class="search-wrapper desktop-search">
+          <label class="search-box" for="desktop-search-input">
+            <span class="sr-only">Search games</span>
+            <input
+              id="desktop-search-input"
+              type="search"
+              class="search-input"
+              placeholder="Search games or genres..."
+              autocomplete="off"
+            />
+            <button type="button" id="clear-search-btn" class="icon-btn icon-btn--xs" aria-label="Clear search" hidden>
+              &times;
+            </button>
+          </label>
+          <div id="search-suggestions" class="glass-panel search-suggestions" hidden></div>
+        </div>
 
-        <button type="button" id="account-btn" class="btn btn-secondary btn-sm">
-          Sign In
+        <button type="button" id="notifications-btn" class="icon-btn" aria-label="Notifications">
+          Alerts <span id="notif-badge" class="pill-count">1</span>
+        </button>
+
+        <button type="button" id="account-btn" class="btn btn-secondary btn-sm" data-route="account">
+          Sign In / Profile
         </button>
 
         <button
           type="button"
           id="mobile-search-toggle"
           class="icon-btn mobile-only"
-          aria-label="Open search"
+          aria-label="Toggle search"
           aria-expanded="false"
           aria-controls="mobile-search-bar"
         >
@@ -120,7 +111,7 @@
             id="mobile-search-input"
             type="search"
             class="search-input"
-            placeholder="Search games, genres, or categories..."
+            placeholder="Search games, categories, genres..."
             autocomplete="off"
           />
         </label>
@@ -130,205 +121,442 @@
 
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer-backdrop" class="drawer-backdrop" hidden></div>
-  <aside
-    id="mobile-drawer"
-    class="mobile-drawer glass-panel"
-    aria-label="Mobile navigation"
-    hidden
-  >
+  <aside id="mobile-drawer" class="mobile-drawer glass-panel" aria-label="Mobile navigation" hidden>
     <div class="drawer-header">
       <div class="brand-lockup">
         <span class="brand-emblem-frame">
-          <img
-            src="assets/gsooq-logo.png"
-            alt="GSOOQ emblem"
-            class="brand-emblem"
-          />
+          <img src="assets/gsooq-logo.png" alt="GSOOQ emblem" class="brand-emblem" />
         </span>
         <span class="brand-wordmark">GSOOQ</span>
       </div>
-      <button type="button" id="mobile-drawer-close" class="icon-btn" aria-label="Close menu">
-        &times;
-      </button>
+      <button type="button" id="mobile-drawer-close" class="icon-btn" aria-label="Close menu">&times;</button>
     </div>
     <div class="drawer-links">
-      <button type="button" class="drawer-link is-active" data-nav="home">Home</button>
-      <button type="button" class="drawer-link" data-nav="games">Games Library</button>
-      <button type="button" class="drawer-link" data-nav="categories">Categories</button>
-      <button type="button" class="drawer-link" data-nav="multiplayer">Multiplayer</button>
-      <button type="button" class="drawer-link" data-nav="leaderboard">Leaderboard</button>
-      <button type="button" class="drawer-link" data-nav="community">Community</button>
-      <button type="button" class="drawer-link" data-nav="studio">GSOOQ Studio</button>
+      <button type="button" class="drawer-link is-active" data-route="home">Home</button>
+      <button type="button" class="drawer-link" data-route="games">Games Library</button>
+      <button type="button" class="drawer-link" data-route="categories">Categories</button>
+      <button type="button" class="drawer-link" data-route="multiplayer">Multiplayer</button>
+      <button type="button" class="drawer-link" data-route="leaderboard">Leaderboard</button>
+      <button type="button" class="drawer-link" data-route="community">Community</button>
+      <button type="button" class="drawer-link" data-route="studio">GSOOQ Studio</button>
+      <button type="button" class="drawer-link" data-route="account">Account &amp; Dashboard</button>
+      <button type="button" class="drawer-link" data-route="admin">Admin Dashboard</button>
     </div>
     <div class="drawer-footer">
-      <button type="button" id="drawer-account-btn" class="btn btn-primary btn-block">
-        Sign In / Account Setup
-      </button>
+      <p class="muted-small">GSOOQ &bull; Free browser games. No downloads.</p>
     </div>
   </aside>
 
-  <!-- Main Content -->
+  <!-- Main View Container -->
   <main id="main-content">
-    <!-- Section A: Hero -->
-    <section id="home" class="hero-section">
-      <div class="hero-ambient" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <div class="glass-panel hero-card">
-          <p class="hero-eyebrow">GSOOQ GAMES &bull; PLAY. COMPETE. CONNECT.</p>
-          <h1 class="hero-title">PLAY WITHOUT LIMITS.</h1>
-          <p class="hero-description">
-            Discover and play free browser games. No downloads. Just play.
-          </p>
-          <div class="hero-actions">
-            <button type="button" id="hero-explore-btn" class="btn btn-primary">
-              EXPLORE GAMES.
-            </button>
-            <button type="button" id="hero-discover-btn" class="btn btn-ghost">
-              DISCOVER MORE.
-            </button>
+    <!-- VIEW: HOME -->
+    <div id="view-home" class="app-view">
+      <!-- Section A: Hero -->
+      <section class="hero-section">
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div class="glass-panel hero-card">
+            <p class="hero-eyebrow">GSOOQ &bull; PLAY. COMPETE. CONNECT.</p>
+            <h1 class="hero-title">PLAY WITHOUT LIMITS.</h1>
+            <p class="hero-description">
+              Discover and play free browser games. No downloads. Just play.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-route="games">EXPLORE GAMES.</button>
+              <button type="button" class="btn btn-ghost" data-route="categories">DISCOVER MORE.</button>
+            </div>
+            <div class="hero-divisions">
+              <span class="status-pill">GSOOQ</span>
+              <span class="status-pill">GSOOQ Games</span>
+              <span class="status-pill">GSOOQ Studio</span>
+              <span class="status-pill">GSOOQ Community</span>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Dynamic Search / Filter Results Bar -->
-    <section id="discovery-results-section" class="section" hidden>
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">SEARCH &amp; DISCOVERY</p>
-            <h2 id="discovery-heading" class="section-title">Filtered Games</h2>
+      <!-- Section B: Featured Games -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">CURATED SELECTION</p>
+              <h2 class="section-title">Featured Games</h2>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-route="games">All Games</button>
           </div>
-          <button type="button" id="reset-discovery-btn" class="btn btn-secondary btn-sm">
-            Reset Filters
-          </button>
+          <div id="home-featured-grid" class="games-grid"></div>
         </div>
-        <div id="discovery-grid" class="games-grid"></div>
-        <p id="discovery-empty" class="empty-note" hidden>
-          No games matched your current search or category selection.
-        </p>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section B: Featured Games -->
-    <section id="featured-section" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">CURATED LINEUP</p>
-            <h2 class="section-title">Featured Games</h2>
+      <!-- Section C: Browse Categories -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">10 GENRE PORTALS</p>
+              <h2 class="section-title">Browse Categories</h2>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-route="categories">Open Directory</button>
           </div>
-          <span id="favourites-count-badge" class="status-pill">0 Favourites Saved</span>
+          <div id="home-categories-grid" class="categories-grid"></div>
         </div>
-        <div id="featured-grid" class="games-grid"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section C: Browse Categories -->
-    <section id="categories" class="section section--alt">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">EXPLORE BY GENRE</p>
-            <h2 class="section-title">Browse Categories</h2>
+      <!-- Section D: Trending Games (Based on real local/session play counts) -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">REAL SESSION ACTIVITY</p>
+              <h2 class="section-title">Trending Games</h2>
+            </div>
+            <span class="status-pill">Sorted by Verified Session Launches</span>
           </div>
-          <button type="button" id="show-all-games-btn" class="btn btn-ghost btn-sm">
-            View All Games
-          </button>
+          <div id="home-trending-grid" class="games-grid"></div>
         </div>
-        <div id="categories-grid" class="categories-grid"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section D & E: Trending & Recently Added -->
-    <section id="games" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <p class="section-kicker">ACTIVE CATALOG</p>
-            <h2 class="section-title">Trending &amp; Recently Added</h2>
+      <!-- Section E: Recently Added -->
+      <section class="section section--alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">LATEST RELEASES</p>
+              <h2 class="section-title">Recently Added</h2>
+            </div>
           </div>
+          <div id="home-recent-grid" class="games-grid"></div>
         </div>
-        <div id="catalog-grid" class="games-grid"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section F: Multiplayer -->
-    <section id="multiplayer" class="section section--alt">
-      <div class="container">
-        <div class="glass-panel info-banner">
-          <div>
-            <p class="section-kicker">GSOOQ MULTIPLAYER</p>
-            <h2 class="section-title">Multiplayer &amp; Live Rooms</h2>
+      <!-- Section F: Multiplayer Games -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">MULTIPLAYER-READY TITLES</p>
+              <h2 class="section-title">Multiplayer Games</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" data-route="multiplayer">Multiplayer Hub</button>
+          </div>
+          <div id="home-multiplayer-grid" class="games-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section G & H: Community Preview & Leaderboard Preview -->
+      <section class="section section--alt">
+        <div class="container split-grid">
+          <div class="glass-panel feature-box">
+            <p class="section-kicker">GSOOQ COMMUNITY</p>
+            <h2 class="section-title">PLAY. COMPETE. CONNECT.</h2>
             <p class="section-copy">
-              Real-time multiplayer rooms, invite codes, and live player presence require a
-              connected realtime backend and multiplayer room server. These are not faked in
-              Phase 1 and will be connected during the backend and community phases.
+              Connect with fellow browser gamers, build your player profile, earn achievement
+              badges, and join moderated announcements and discussions.
+            </p>
+            <div class="box-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-route="community">Explore Community</button>
+            </div>
+          </div>
+
+          <div class="glass-panel feature-box">
+            <p class="section-kicker">VERIFIED RANKINGS</p>
+            <h2 class="section-title">Leaderboard Preview</h2>
+            <p class="section-copy">
+              Global, weekly, monthly, and per-game leaderboards display only verified gameplay
+              records—never invented scores or simulated players.
+            </p>
+            <div class="box-actions">
+              <button type="button" class="btn btn-secondary btn-sm" data-route="leaderboard">View Leaderboard</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section I: GSOOQ Studio -->
+      <section class="section">
+        <div class="container">
+          <div class="glass-panel feature-box">
+            <p class="section-kicker">INTERNAL DEVELOPMENT DIVISION</p>
+            <h2 class="section-title">GSOOQ Studio</h2>
+            <p class="section-copy">
+              GSOOQ Studio designs and ships original instant-play browser games built with open
+              web technologies, responsive touch/desktop controls, and zero-download speed.
+            </p>
+            <div class="box-actions">
+              <button type="button" class="btn btn-ghost btn-sm" data-route="studio">Visit GSOOQ Studio</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: COMPLETE GAMES LIBRARY -->
+    <div id="view-games" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">GSOOQ GAMES</p>
+              <h1 class="section-title">Complete Games Library</h1>
+            </div>
+            <span id="library-results-count" class="status-pill">6 Games</span>
+          </div>
+
+          <!-- Collection Tabs -->
+          <div class="filter-bar" role="tablist" aria-label="Game collections">
+            <button type="button" class="chip is-active" data-collection="all">All Games</button>
+            <button type="button" class="chip" data-collection="featured">Featured</button>
+            <button type="button" class="chip" data-collection="trending">Trending</button>
+            <button type="button" class="chip" data-collection="recent">Recently Added</button>
+            <button type="button" class="chip" data-collection="multiplayer">Multiplayer</button>
+            <button type="button" class="chip" data-collection="recommended">Recommended</button>
+            <button type="button" class="chip" data-collection="favourites">Favourites (<span id="tab-fav-count">0</span>)</button>
+            <button type="button" class="chip" data-collection="history">Recently Played (<span id="tab-history-count">0</span>)</button>
+          </div>
+
+          <!-- Filters & Sorting Controls -->
+          <div class="glass-panel controls-panel">
+            <div class="control-group">
+              <label for="filter-category" class="control-label">Category</label>
+              <select id="filter-category" class="select-input">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="filter-mode" class="control-label">Mode</label>
+              <select id="filter-mode" class="select-input">
+                <option value="">All Modes</option>
+                <option value="single-player">Single-player</option>
+                <option value="multiplayer">Multiplayer</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label for="sort-games" class="control-label">Sort By</label>
+              <select id="sort-games" class="select-input">
+                <option value="recent">Recently Added</option>
+                <option value="most-played">Most Played (Session Data)</option>
+                <option value="alpha">Alphabetical (A–Z)</option>
+              </select>
+            </div>
+            <div class="control-group control-group--end">
+              <button type="button" id="library-reset-btn" class="btn btn-secondary btn-sm">Reset Filters</button>
+            </div>
+          </div>
+
+          <div id="recent-searches-bar" class="recent-searches" hidden></div>
+          <div id="library-grid" class="games-grid"></div>
+          <p id="library-empty" class="empty-note" hidden>No games match the active filter criteria.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: CATEGORIES DIRECTORY -->
+    <div id="view-categories" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">GENRE DIRECTORY</p>
+              <h1 class="section-title">Game Categories</h1>
+            </div>
+          </div>
+          <div id="full-categories-grid" class="categories-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: INDIVIDUAL GAME PAGE -->
+    <div id="view-game-detail" class="app-view" hidden>
+      <section class="section">
+        <div class="container" id="game-detail-container"></div>
+      </section>
+    </div>
+
+    <!-- VIEW: MULTIPLAYER -->
+    <div id="view-multiplayer" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">GSOOQ MULTIPLAYER</p>
+              <h1 class="section-title">Multiplayer Hub</h1>
+            </div>
+            <span class="status-pill">Realtime Backend Required for Rooms</span>
+          </div>
+
+          <div class="glass-panel feature-box mb-lg">
+            <h2 class="section-title">Room &amp; Matchmaking Status</h2>
+            <p class="section-copy">
+              Creating private rooms, generating invite codes, and live player presence require
+              connecting Supabase Realtime (or a dedicated WebSocket game server). Simulated room
+              buttons are intentionally omitted until the realtime backend is configured.
             </p>
           </div>
-          <span class="status-pill">Backend Configuration Required</span>
-        </div>
-      </div>
-    </section>
 
-    <!-- Section G & H: Community Preview & Leaderboard Preview -->
-    <section id="community" class="section">
-      <div class="container split-grid">
-        <div class="glass-panel feature-box">
-          <p class="section-kicker">GSOOQ COMMUNITY</p>
-          <h2 class="section-title">PLAY. COMPETE. CONNECT.</h2>
-          <p class="section-copy">
-            Build your player profile, earn XP and achievements, follow friends, and join
-            moderated community discussions as account and database services are connected.
-          </p>
-          <button type="button" id="community-account-btn" class="btn btn-secondary btn-sm">
-            Account &amp; Backend Status
-          </button>
+          <h2 class="section-title mb-md">Multiplayer-Capable Games</h2>
+          <div id="multiplayer-page-grid" class="games-grid"></div>
         </div>
+      </section>
+    </div>
 
-        <div id="leaderboard" class="glass-panel feature-box">
-          <p class="section-kicker">VERIFIED RANKINGS</p>
-          <h2 class="section-title">Leaderboard Preview</h2>
-          <p class="section-copy">
-            No simulated or fabricated player scores are displayed. Verified global, weekly,
-            monthly, and game-specific leaderboards will appear once database score validation
-            is configured.
-          </p>
-          <span class="status-pill">Awaiting Verified Score Database</span>
-        </div>
-      </div>
-    </section>
+    <!-- VIEW: LEADERBOARD -->
+    <div id="view-leaderboard" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">COMPETITIVE RANKINGS</p>
+              <h1 class="section-title">GSOOQ Leaderboards</h1>
+            </div>
+            <span class="status-pill">Anti-Cheat &amp; Server Validation Required</span>
+          </div>
 
-    <!-- Section I: GSOOQ Studio -->
-    <section id="studio" class="section section--alt">
-      <div class="container">
-        <div class="glass-panel feature-box">
-          <p class="section-kicker">GAME DEVELOPMENT DIVISION</p>
-          <h2 class="section-title">GSOOQ Studio</h2>
-          <p class="section-copy">
-            GSOOQ Studio is our in-house game creation division focused on fast, accessible
-            browser experiences built for instant play on desktop and mobile devices.
-          </p>
-          <div class="studio-meta">
-            <span class="status-pill">2 Starter HTML5 Games Live in Phase 1</span>
-            <span class="status-pill">More Original Titles Planned</span>
+          <div class="filter-bar">
+            <button type="button" class="chip is-active" data-lb-scope="Global">Global</button>
+            <button type="button" class="chip" data-lb-scope="Weekly">Weekly</button>
+            <button type="button" class="chip" data-lb-scope="Monthly">Monthly</button>
+            <button type="button" class="chip" data-lb-scope="Game-Specific">Game-Specific</button>
+          </div>
+
+          <div class="glass-panel feature-box">
+            <h2 id="lb-scope-title" class="section-title">Global Leaderboard</h2>
+            <p class="section-copy">
+              No verified player score records exist yet because the PostgreSQL database and
+              server-side score validation endpoint are not connected. GSOOQ never displays fake
+              player names or fabricated scores.
+            </p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- VIEW: COMMUNITY -->
+    <div id="view-community" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">GSOOQ COMMUNITY</p>
+              <h1 class="section-title">PLAY. COMPETE. CONNECT.</h1>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <div class="glass-panel feature-box">
+              <p class="section-kicker">OFFICIAL ANNOUNCEMENTS</p>
+              <h2 class="section-title">Platform Launch Milestone</h2>
+              <p class="section-copy">
+                GSOOQ Core Web Platform is live with instant browser games, monochrome liquid-glass
+                design, search, categories, favourites, and recently played history.
+              </p>
+            </div>
+
+            <div class="glass-panel feature-box">
+              <p class="section-kicker">FRIENDS, REVIEWS &amp; SAFETY</p>
+              <h2 class="section-title">Community Services Status</h2>
+              <p class="section-copy">
+                Friend requests, player following, moderated discussions, star ratings, and user
+                reporting require authenticated user accounts and Row-Level Security policies in
+                Supabase.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: GSOOQ STUDIO -->
+    <div id="view-studio" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="glass-panel feature-box mb-lg">
+            <p class="section-kicker">GSOOQ STUDIO DIVISION</p>
+            <h1 class="section-title">Original Web Games Engineering</h1>
+            <p class="section-copy">
+              GSOOQ Studio develops lightweight, high-framerate HTML5 games designed to load
+              immediately across desktop, laptop, tablet, iOS, and Android browsers.
+            </p>
+          </div>
+          <div id="studio-games-grid" class="games-grid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: ACCOUNT & PLAYER DASHBOARD -->
+    <div id="view-account" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">PLAYER ACCOUNT &amp; DASHBOARD</p>
+              <h1 class="section-title">Authentication &amp; Player Profile</h1>
+            </div>
+            <span class="status-pill">Supabase Auth Configuration Pending</span>
+          </div>
+
+          <div class="split-grid">
+            <div class="glass-panel feature-box">
+              <h2 class="section-title">Why Local Storage Auth Is Disabled</h2>
+              <p class="section-copy">
+                Per GSOOQ security standards, passwords and user sessions are never faked in
+                browser localStorage. To enable Sign In, Registration, Google OAuth, Password
+                Recovery, XP, and Achievements, connect your Supabase project keys in
+                <code>app.js</code> (<code>SUPABASE_CONFIG</code>) and run <code>schema.sql</code>.
+              </p>
+            </div>
+
+            <div class="glass-panel feature-box">
+              <h2 class="section-title">Guest Session Summary</h2>
+              <p class="section-copy" id="guest-summary-copy"></p>
+              <div class="box-actions">
+                <button type="button" class="btn btn-primary btn-sm" data-route="games">Browse &amp; Play Games</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-route="admin">Admin Access Info</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW: ADMIN DASHBOARD -->
+    <div id="view-admin" class="app-view" hidden>
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">RESTRICTED ACCESS</p>
+              <h1 class="section-title">GSOOQ Admin Dashboard</h1>
+            </div>
+            <span class="status-pill">Role-Based Access Control Required</span>
+          </div>
+
+          <div class="glass-panel feature-box mb-lg">
+            <h2 class="section-title">Authorization Required</h2>
+            <p class="section-copy">
+              Admin controls for publishing games, moderating reviews, reviewing broken-game
+              reports, suspending accounts, and viewing platform analytics are locked behind
+              server-verified <code>admin_roles</code> in Supabase so administrator permissions are
+              never exposed in public frontend code.
+            </p>
+          </div>
+
+          <div class="glass-panel feature-box">
+            <h2 class="section-title">Local Broken-Game Reports Queue</h2>
+            <div id="admin-reports-list" class="section-copy"></div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <!-- Section J: Footer -->
   <footer class="site-footer glass-panel">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <a href="#home" class="brand-lockup" data-nav="home">
+        <a href="#home" class="brand-lockup" data-route="home">
           <span class="brand-emblem-frame">
-            <img
-              src="assets/gsooq-logo.png"
-              alt="GSOOQ official logo"
-              class="brand-emblem"
-            />
+            <img src="assets/gsooq-logo.png" alt="GSOOQ official logo" class="brand-emblem" />
           </span>
           <span class="brand-wordmark">GSOOQ</span>
         </a>
@@ -338,12 +566,23 @@
         </p>
       </div>
 
-      <div class="footer-links">
-        <button type="button" class="footer-link" data-info="about">About</button>
-        <button type="button" class="footer-link" data-info="contact">Contact</button>
-        <button type="button" class="footer-link" data-info="privacy">Privacy Policy</button>
-        <button type="button" class="footer-link" data-info="terms">Terms of Service</button>
-        <button type="button" class="footer-link" data-info="guidelines">Community Guidelines</button>
+      <div class="footer-nav-columns">
+        <div class="footer-col">
+          <p class="footer-col-title">Platform</p>
+          <button type="button" class="footer-link" data-route="games">Games</button>
+          <button type="button" class="footer-link" data-route="categories">Categories</button>
+          <button type="button" class="footer-link" data-route="multiplayer">Multiplayer</button>
+          <button type="button" class="footer-link" data-route="leaderboard">Leaderboard</button>
+          <button type="button" class="footer-link" data-route="studio">GSOOQ Studio</button>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Company &amp; Legal</p>
+          <button type="button" class="footer-link" data-info="about">About</button>
+          <button type="button" class="footer-link" data-info="contact">Contact</button>
+          <button type="button" class="footer-link" data-info="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link" data-info="terms">Terms of Service</button>
+          <button type="button" class="footer-link" data-info="guidelines">Community Guidelines</button>
+        </div>
       </div>
     </div>
   </footer>
@@ -364,12 +603,8 @@
           <h2 id="player-game-title" class="player-title">Loading Game...</h2>
         </div>
         <div class="player-controls">
-          <button type="button" id="player-fullscreen-btn" class="btn btn-ghost btn-sm">
-            Fullscreen
-          </button>
-          <button type="button" id="player-close-btn" class="btn btn-secondary btn-sm">
-            Exit Game
-          </button>
+          <button type="button" id="player-fullscreen-btn" class="btn btn-ghost btn-sm">Fullscreen</button>
+          <button type="button" id="player-close-btn" class="btn btn-secondary btn-sm">Exit Game</button>
         </div>
       </div>
 
@@ -378,16 +613,12 @@
           <div class="loading-bar" aria-hidden="true">
             <div class="loading-bar__fill"></div>
           </div>
-          <p class="player-status-text">Initializing playable game environment...</p>
+          <p class="player-status-text">Loading playable game...</p>
         </div>
 
         <div id="player-error" class="player-overlay" hidden>
-          <p class="player-status-text" id="player-error-msg">
-            Unable to load this game right now.
-          </p>
-          <button type="button" id="player-retry-btn" class="btn btn-primary btn-sm">
-            Retry
-          </button>
+          <p class="player-status-text" id="player-error-msg">Unable to load this game.</p>
+          <button type="button" id="player-retry-btn" class="btn btn-primary btn-sm">Retry</button>
         </div>
 
         <iframe
@@ -405,7 +636,7 @@
     </div>
   </div>
 
-  <!-- Info / Backend Status Modal -->
+  <!-- Info / Notifications Modal -->
   <div
     id="info-modal"
     class="modal-backdrop"
@@ -417,9 +648,7 @@
     <div class="glass-panel info-modal">
       <div class="player-header">
         <h2 id="info-modal-title" class="player-title">GSOOQ</h2>
-        <button type="button" id="info-modal-close" class="icon-btn" aria-label="Close modal">
-          &times;
-        </button>
+        <button type="button" id="info-modal-close" class="icon-btn" aria-label="Close modal">&times;</button>
       </div>
       <div id="info-modal-body" class="info-modal-body"></div>
     </div>
